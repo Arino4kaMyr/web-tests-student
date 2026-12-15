@@ -91,3 +91,44 @@ git rev-parse HEAD
 - [Page Object — к практике по архитектуре](https://playwright.dev/docs/pom)
 - [Спецификация API Testboard — к лабораторной](https://testboard.avito.com/docs/swagger.json)
 - [Как сделать форк репозитория](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo)
+
+## Практика по PDF: архитектура UI-тестов
+
+| Задание | Форк для сдачи |
+| --- | --- |
+| Практика по архитектуре UI-тестов | [Arino4kaMyr/web-tests-student](https://github.com/Arino4kaMyr/web-tests-student) |
+
+В `tests/practice/login.spec.js` два независимых сценария: гостевой тест проверяет ошибки пустой формы, а тест профиля входит через API с помощью фикстуры `authedPage`, открывает профиль через меню и проверяет email учебного аккаунта.
+
+Скопируйте `.env.example` в `.env` и заполните `E2E_USER_EMAIL` и `E2E_USER_PASSWORD`. Файл `.env` и сессия не добавляются в Git.
+
+```bash
+npm ci
+npx playwright install chromium
+npm test -- tests/practice -g 'пустая форма'
+npm test -- tests/practice -g 'профиль показывает email'
+npm test -- tests/practice --repeat-each=3
+npm run report
+```
+
+## Лабораторная: объявления и избранное
+
+В `tests/create` находятся пять сценариев публикации и валидации объявления; в `tests/favorites` — пять сценариев гостевого избранного. Для предусловий объявления создаются через API учебным аккаунтом. Каждое созданное объявление регистрируется в фикстуре и удаляется после теста только после проверки владельца. Тест публикации создаёт объявление через интерфейс. Для загрузки используется `assets/test-photo.png`.
+
+Скопируйте `.env.example` в `.env` и заполните `E2E_USER_EMAIL` и `E2E_USER_PASSWORD`, затем установите зависимости и браузер:
+
+```bash
+npm ci
+npx playwright install chromium
+```
+
+Запуск отдельного сценария и проверка лабораторной три раза подряд:
+
+```bash
+npx playwright test tests/create tests/favorites -g 'название сценария'
+npx playwright test tests/create tests/favorites --repeat-each=3
+npx playwright test
+npx playwright show-report
+```
+
+При ошибке откройте trace в HTML-отчёте. Не добавляйте `.env`, сессии и результаты тестов в Git.
