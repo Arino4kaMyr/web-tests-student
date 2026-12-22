@@ -61,10 +61,10 @@ test('поиск без совпадений не удаляет избранн�
   await favorites.open();
   await expectAd(favorites, first);
   await expectAd(favorites, second);
-  await favorites.search.fill(`нет совпадений ${Date.now()}`);
+  await favorites.searchFor(`нет совпадений ${Date.now()}`);
   await expect(favorites.cards).toHaveCount(0);
   await expect(favorites.emptyMessage).toBeVisible();
-  await favorites.search.clear();
+  await favorites.clearSearch();
   await expectAd(favorites, first);
   await expectAd(favorites, second);
 });

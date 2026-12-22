@@ -14,7 +14,7 @@ test('публикация объявления и проверка в проф�
   await form.fill(ad);
   // Регистрируем ID сразу после ответа, до любых проверок интерфейса.
   const created = page.waitForResponse(response => response.url().includes('/api/v1/advertisement') && response.request().method() === 'POST');
-  await form.submit.click();
+  await form.submit();
   const response = await created;
   expect(response.status(), 'Объявление должно быть создано').toBe(201);
   const saved = await response.json();
@@ -27,15 +27,15 @@ test('публикация объявления и проверка в проф�
   await expect(page).toHaveURL(new RegExp(`/advertisements/${saved.id}/?$`));
   await expect(detail.title(ad.title)).toBeVisible();
   await expect(detail.description(ad.description)).toBeVisible();
-  await expect(detail.price(/1\s*234\s*₽/)).toBeVisible();
-  await expect(detail.quantity(/2\s*шт/)).toBeVisible();
+  await expect(detail.price(`${ad.price.toLocaleString('ru-RU')} ₽`)).toBeVisible();
+  await expect(detail.quantity(`В наличии ${ad.quantity} шт.`)).toBeVisible();
   await expect(detail.photo(ad.title)).toBeVisible();
 });
 
 test('пустая форма показывает обязательные поля', async ({ authedPage: page }) => {
   const form = new CreateAdvertisementPage(page);
   await form.open();
-  await form.submit.click();
+  await form.submit();
   for (const message of ['Введите название объявления', 'Добавьте описание', 'Загрузите хотя бы одну фотографию']) await expect(form.error(message)).toBeVisible();
   await expect(page).toHaveURL(/\/advertisements\/create\/?$/);
 });
@@ -51,7 +51,7 @@ for (const [field, value, message] of [
     await form.fill(ad);
     const requests = [];
     page.on('request', request => { if (request.method() === 'POST' && new URL(request.url()).pathname === '/api/v1/advertisement') requests.push(request); });
-    await form.submit.click();
+    await form.submit();
     await expect(form.error(message)).toBeVisible();
     await expect(page).toHaveURL(/\/advertisements\/create\/?$/);
     await expect(form.title).toHaveValue(ad.title);

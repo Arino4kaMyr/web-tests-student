@@ -22,4 +22,6 @@ export class FavoritesPage extends AdvertisementsPage {
     this.emptyMessage = page.getByText('В избранном пока пусто', { exact: true });
   }
   async open() { await super.open('/favorites'); }
+  async searchFor(query) { await this.search.fill(query); }
+  async clearSearch() { await this.search.clear(); }
 }
